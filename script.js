@@ -16,7 +16,7 @@ const skill = [
 const tools = ["HTML5", "CSS3", "JavaScript", "Git", "GitHub"];
 const project = [
     {projectHead: "GadjetRush", category: "E-commerce", note: "An online phone store featuring product listings, search, brand filters, shopping cart and checkout.", liveDemo: "https://gadgetrush-store.vercel.app", sourceCode: "https://github.com/Moody5/GADGETRUSH", img: "images/gadgetrush.jpg", tech: ["HTML", "CSS", "JavaScript"]},
-    {projectHead: "NeuralCloud", category: "AI Platform", note: "A futuristic AI cloud platform concept with authentication, dashboard and GPU resource management.", liveDemo: "https://ai-cloud-platform-miih.onrender.com", sourceCode: "https://github.com/Moody5/ai-cloud-platform", img: "images/aicloud.jpg", tech: ["HTML", "CSS", "JavaScript"]},
+    {projectHead: "NeuralCloud", category: "AI Platform", note: "A futuristic AI cloud platform concept with authentication, dashboard and GPU resource management.", liveDemo: "https://ai-cloud-platform-miih.onrender.com", sourceCode: "https://github.com/Moody5/ai-cloud-platform", sourceBroken: "true", img: "images/aicloud.jpg", tech: ["HTML", "CSS", "JavaScript"]},
     {projectHead: "Developer Portfolio", category: "Personal Website", note: "A modern personal porfolio showcasing my skills, projects and web development journey.",liveDemo: "https://developer-portfolio-beige-kappa.vercel.app/", sourceCode: "https://github.com/Moody5/my-portfolio", img: "images/portfolio.png", tech: ["HTML", "CSS", "JavaScript"]}
 ]
 
@@ -48,27 +48,35 @@ tools.forEach(tools => {
 function projectsShow(){
     const projectsContainer = document.getElementById('projects-container');
     projectsContainer.innerHTML = "";
-    project.forEach(project => {
-        const div = document.createElement('div')
-        div.classList.add('project-card');
-        div.innerHTML = `
-                    <div class="project-image"><img src="${project.img}" alt="" width="600" height="400" loading="lazy" decoding="async"></div>
-                    <div class="project-content"><span class="project-category">${project.category}</span>
-                    <h3>${project.projectHead}</h3>
-                    <p>${project.note}</p>
-                    <div class="project-tech">
-                        <span>${project.tech[0]}</span>
-                        <span>${project.tech[1]}</span>
-                        <span>${project.tech[2]}</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="${project.liveDemo}" target="_blank">live Demo</a>
-                        <a href="${project.sourceCode}" target="_blank">Source Code</a>
-                    </div>
-                   
-                </div>`
-                projectsContainer.appendChild(div);
-    });
+   project.forEach(project => {
+    const div = document.createElement('div');
+    div.classList.add('project-card');
+
+    const sourceLink = project.sourceBroken
+        ? `<a href="#" class="disabled-link" title="Source code currently unavailable">Source Code</a>`
+        : project.sourceCode
+            ? `<a href="${project.sourceCode}" target="_blank">Source Code</a>`
+            : "";
+
+    div.innerHTML = `
+        <div class="project-image"><img src="${project.img}" alt="" width="600" height="400" loading="lazy" decoding="async"></div>
+        <div class="project-content">
+            <span class="project-category">${project.category}</span>
+            <h3>${project.projectHead}</h3>
+            <p>${project.note}</p>
+            <div class="project-tech">
+                <span>${project.tech[0]}</span>
+                <span>${project.tech[1]}</span>
+                <span>${project.tech[2]}</span>
+            </div>
+            <div class="project-links">
+                <a href="${project.liveDemo}" target="_blank">Live Demo</a>
+                ${sourceLink}
+            </div>
+        </div>`;
+
+    projectsContainer.appendChild(div);
+});
 }
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
