@@ -15,9 +15,9 @@ const skill = [
 ]
 const tools = ["HTML5", "CSS3", "JavaScript", "Git", "GitHub"];
 const project = [
-    {projectHead: "GadjetRush", category: "E-commerce", note: "An online phone store featuring product listings, search, brand filters, shopping cart and checkout.", liveDemo: "https://gadgetrush-store.vercel.app", sourceCode: "", img: "images/gadgetrush.jpg", tech: ["HTML", "CSS", "JavaScript"]},
-    {projectHead: "NeuralCloud", category: "AI Platform", note: "A futuristic AI cloud platform concept with authentication, dashboard and GPU resource management.", liveDemo: "https://ai-cloud-platform-miih.onrender.com", sourceCode: "", img: "images/aicloud.jpg", tech: ["HTML", "CSS", "JavaScript"]},
-    {projectHead: "Developer Portfolio", category: "Personal Website", note: "A modern personal porfolio showcasing my skills, projects and web development journey.",liveDemo: "https://gadgetrush-store.vercel.app", sourceCode: "", img: "images/portfolio.png", tech: ["HTML", "CSS", "JavaScript"]}
+    {projectHead: "GadjetRush", category: "E-commerce", note: "An online phone store featuring product listings, search, brand filters, shopping cart and checkout.", liveDemo: "https://gadgetrush-store.vercel.app", sourceCode: "https://github.com/Moody5/GADGETRUSH", img: "images/gadgetrush.jpg", tech: ["HTML", "CSS", "JavaScript"]},
+    {projectHead: "NeuralCloud", category: "AI Platform", note: "A futuristic AI cloud platform concept with authentication, dashboard and GPU resource management.", liveDemo: "https://ai-cloud-platform-miih.onrender.com", sourceCode: "https://github.com/Moody5/ai-cloud-platform", img: "images/aicloud.jpg", tech: ["HTML", "CSS", "JavaScript"]},
+    {projectHead: "Developer Portfolio", category: "Personal Website", note: "A modern personal porfolio showcasing my skills, projects and web development journey.",liveDemo: "https://gadgetrush-store.vercel.app", sourceCode: "https://github.com/Moody5/my-portfolio", img: "images/portfolio.png", tech: ["HTML", "CSS", "JavaScript"]}
 ]
 
 function skillShow(){
